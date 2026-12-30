@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PeluangKu — Temukan Peluang Terbaikmu</title>
+<meta name="description" content="Platform peluang kerja, beasiswa, bisnis, dan program terbaik untuk Indonesia.">
+<style>
+:root{--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#f8fafc;--brand:#4f46e5;--brand2:#06b6d4}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}.wrap{max-width:1180px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}.logo{font-size:27px;font-weight:900;letter-spacing:-.04em}.logo span{background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav nav{display:flex;gap:22px;color:#334155;font-weight:600}.cta{background:var(--ink);color:#fff;border:0;border-radius:999px;padding:11px 18px;font-weight:800;cursor:pointer}
+.hero{overflow:hidden;background:radial-gradient(900px 500px at 85% -10%,#a5f3fc,transparent),radial-gradient(800px 500px at 0 0,#ddd6fe,transparent),linear-gradient(180deg,#eef2ff,#f8fafc);padding:74px 0 52px}
+.eyebrow{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-weight:800;color:var(--brand);font-size:13px}
+h1{font-size:clamp(42px,7vw,76px);line-height:.98;letter-spacing:-.055em;margin:20px 0 16px;max-width:840px}h1 em{font-style:normal;background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:19px;line-height:1.65;color:#475569;max-width:720px}
+.search{margin-top:30px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:10px;display:flex;gap:10px;box-shadow:0 24px 60px rgba(15,23,42,.10)}
+.search input{flex:1;border:0;outline:0;padding:12px 14px;font-size:17px;min-width:0}.search select{border:1px solid var(--line);border-radius:14px;padding:0 12px;background:#fff}
+.search button{background:linear-gradient(90deg,var(--brand),var(--brand2));color:#fff;border:0;border-radius:15px;padding:13px 22px;font-weight:900;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}.stat{background:rgba(255,255,255,.85);border:1px solid var(--line);border-radius:18px;padding:18px}.stat b{font-size:28px;display:block}.stat span{color:var(--muted);font-size:14px}
+section{padding:52px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}h2{font-size:36px;letter-spacing:-.04em;margin:0 0 8px}.sub{color:var(--muted);margin:0;line-height:1.6}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;font-weight:800;cursor:pointer}.chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:13px;transition:.2s}.card:hover{transform:translateY(-4px);box-shadow:0 22px 45px rgba(15,23,42,.10)}
+.badge{align-self:flex-start;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:900;text-transform:capitalize}.kerja{background:#dbeafe;color:#1d4ed8}.beasiswa{background:#ede9fe;color:#6d28d9}.bisnis{background:#d1fae5;color:#047857}.program{background:#fef3c7;color:#b45309}
+.card h3{font-size:21px;line-height:1.3;margin:0;letter-spacing:-.02em}.org{color:var(--muted);font-weight:700}.desc{color:#475569;line-height:1.6;margin:0;flex:1}.meta{display:flex;flex-wrap:wrap;gap:8px;color:#475569;font-size:13px;font-weight:700}.meta span{background:#f1f5f9;border-radius:999px;padding:6px 10px}.urgent{color:#dc2626!important;background:#fee2e2!important}
+.actions{display:flex;gap:10px}.apply{flex:1;background:var(--ink);color:#fff;border-radius:14px;padding:12px;font-weight:900;cursor:pointer;border:0}.save{width:48px;border-radius:14px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:19px}.save.saved{background:#fef3c7}
+.empty{display:none;text-align:center;background:#fff;border:1px dashed #cbd5e1;border-radius:24px;padding:52px 20px;color:var(--muted)}.empty button{margin-top:14px;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:11px 18px;font-weight:800;cursor:pointer}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px}.feature .icon{font-size:34px}.feature p{color:var(--muted);line-height:1.65}
+.banner{background:linear-gradient(120deg,#312e81,#155e75);color:#fff;border-radius:30px;padding:42px;display:flex;justify-content:space-between;gap:24px;align-items:center}.banner p{color:#cbd5e1;line-height:1.65;max-width:640px}.banner button{background:#fff;color:var(--ink);border:0;border-radius:999px;padding:14px 22px;font-weight:900;cursor:pointer;white-space:nowrap}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);background:#fff}
+dialog{border:0;border-radius:26px;padding:0;max-width:620px;width:calc(100% - 32px);box-shadow:0 30px 90px rgba(0,0,0,.28)}dialog::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(4px)}.modal{padding:30px}.modal p{color:#475569;line-height:1.7}.close{float:right;border:0;background:#f1f5f9;width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:18px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);background:var(--ink);color:#fff;padding:14px 20px;border-radius:999px;font-weight:800;transition:.25s;z-index:50;max-width:calc(100% - 32px);text-align:center}.toast.show{transform:translate(-50%,0)}
+:focus-visible{outline:3px solid #67e8f9;outline-offset:2px}
+@media(max-width:860px){.nav nav{display:none}.stats{grid-template-columns:repeat(2,1fr)}.grid,.features{grid-template-columns:1fr}.search{flex-direction:column}.search select{padding:13px}.banner{flex-direction:column;align-items:flex-start}.section-head{display:block}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="logo" href="#">Peluang<span>Ku</span></a><nav><a href="#peluang">Peluang</a><a href="#keunggulan">Keunggulan</a><a href="#peluang" id="savedLink">Tersimpan (<span id="savedCount">0</span>)</a></nav><button class="cta" id="focusSearch">Cari Peluang</button></div></header>
+<main>
+<div class="hero"><div class="wrap"><span class="eyebrow">✦ Kerja · Beasiswa · Bisnis · Program</span><h1>Satu tempat untuk <em>peluang terbaik</em> masa depanmu.</h1><p class="lead">PeluangKu mengkurasi lowongan kerja, beasiswa, pendanaan bisnis, dan program pengembangan dalam katalog yang cepat dicari, jelas tenggatnya, dan nyaman dibuka dari ponsel.</p>
+<form class="search" id="searchForm"><input id="q" type="search" placeholder="Cari posisi, beasiswa, kota, atau penyelenggara…" aria-label="Cari peluang"><select id="mode" aria-label="Mode"><option value="">Semua mode</option><option>Remote</option><option>Hybrid</option><option>Onsite</option></select><button type="submit">Temukan</button></form>
+<div class="stats"><div class="stat"><b id="statTotal">–</b><span>Peluang terkurasi</span></div><div class="stat"><b>4</b><span>Kategori utama</span></div><div class="stat"><b id="statUrgent">–</b><span>Segera tutup ≤7 hari</span></div><div class="stat"><b>100%</b><span>Fokus untuk Indonesia</span></div></div></div></div>
+<section id="peluang"><div class="wrap"><div class="section-head"><div><h2>Peluang pilihan untukmu</h2><p class="sub">Saring berdasarkan kategori, mode, atau kata kunci. Simpan yang menarik dan jangan lewatkan tenggatnya.</p></div><strong id="resultCount"></strong></div>
+<div class="chips" id="chips" role="group" aria-label="Filter kategori"></div><div class="grid" id="grid"></div>
+<div class="empty" id="empty"><div style="font-size:44px">🔍</div><h3>Belum ada peluang yang cocok</h3><p>Coba kata kunci lain atau reset filter.</p><button id="reset">Reset filter</button></div></div></section>
+<section id="keunggulan" style="padding-top:0"><div class="wrap"><div class="section-head"><div><h2>Kenapa PeluangKu?</h2><p class="sub">Dirancang agar menemukan peluang terasa cepat, jelas, dan menyenangkan.</p></div></div>
+<div class="features"><article class="feature"><div class="icon">⚡</div><h3>Penemuan super cepat</h3><p>Pencarian instan dan filter kategori serta mode membantu menemukan peluang relevan dalam hitungan detik.</p></article><article class="feature"><div class="icon">⏰</div><h3>Tenggat selalu jelas</h3><p>Indikator urgensi menandai peluang yang segera tutup, sehingga kamu bisa memprioritaskan pendaftaran.</p></article><article class="feature"><div class="icon">🔖</div><h3>Simpan untuk nanti</h3><p>Tandai peluang favorit dan kembali lagi kapan pun — tersimpan aman di perangkatmu.</p></article></div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="banner"><div><h2>Punya peluang untuk dibagikan?</h2><p>Publikasikan lowongan, beasiswa, pendanaan, atau programmu agar ditemukan talenta terbaik Indonesia melalui PeluangKu.</p></div><button id="publish">Publikasikan Peluang</button></div></div></section>
+</main>
+<footer><div class="wrap"><strong>PeluangKu</strong> — Temukan peluang terbaikmu. Dibangun dengan OmniRoute + agy, dideploy di AWS Lightsail.</div></footer>
+<dialog id="detail" aria-labelledby="detailTitle"><div class="modal"><button class="close" id="closeDetail" aria-label="Tutup">✕</button><span class="badge" id="detailBadge"></span><h2 id="detailTitle" style="margin-top:14px"></h2><p class="org" id="detailOrg"></p><p id="detailDesc"></p><div class="meta" id="detailMeta"></div><p style="margin-top:22px"><button class="apply" id="detailApply" style="width:100%">Lihat &amp; Daftar</button></p></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const DAY=86400000, now=Date.now();
+const DATA=[
+{id:1,cat:"kerja",title:"Frontend Engineer (React)",org:"Nusantara Tech",loc:"Jakarta",mode:"Hybrid",days:5,desc:"Bangun pengalaman web modern untuk jutaan pengguna Indonesia bersama tim produk yang kolaboratif.",tags:["React","TypeScript"]},
+{id:2,cat:"kerja",title:"Data Analyst",org:"Arunika Finance",loc:"Remote — Indonesia",mode:"Remote",days:12,desc:"Ubah data menjadi keputusan bisnis melalui dashboard, eksperimen, dan insight yang berdampak.",tags:["SQL","Python"]},
+{id:3,cat:"kerja",title:"Product Designer UI/UX",org:"Studio Cakra",loc:"Bandung",mode:"Onsite",days:9,desc:"Rancang produk digital yang indah, aksesibel, dan berpusat pada pengguna dari riset hingga handoff.",tags:["Figma","Design System"]},
+{id:4,cat:"beasiswa",title:"Beasiswa Unggulan S2 Dalam Negeri",org:"Yayasan Cendekia",loc:"Seluruh Indonesia",mode:"Onsite",days:6,desc:"Beasiswa penuh untuk studi magister, termasuk biaya kuliah, tunjangan hidup, dan mentoring karier.",tags:["S2","Penuh"]},
+{id:5,cat:"beasiswa",title:"Beasiswa Talenta Digital",org:"Kampus Merdeka Partner",loc:"Online",mode:"Remote",days:20,desc:"Pelatihan intensif pemrograman dan AI dengan sertifikasi serta peluang magang di perusahaan teknologi.",tags:["AI","Sertifikasi"]},
+{id:6,cat:"beasiswa",title:"Beasiswa Riset Energi Terbarukan",org:"Institut Hijau Nusantara",loc:"Yogyakarta",mode:"Hybrid",days:30,desc:"Dukungan riset untuk solusi energi bersih, penyimpanan baterai, dan ketahanan iklim Indonesia.",tags:["Riset","Energi"]},
+{id:7,cat:"bisnis",title:"Hibah UMKM Go Digital",org:"PeluangKu Ventures",loc:"Seluruh Indonesia",mode:"Remote",days:4,desc:"Hibah dan pendampingan digitalisasi untuk UMKM: toko online, pembayaran digital, dan pemasaran.",tags:["UMKM","Hibah"]},
+{id:8,cat:"bisnis",title:"Akselerator Startup Agritech",org:"TaniMaju Capital",loc:"Surabaya",mode:"Hybrid",days:18,desc:"Program akselerasi 12 minggu, akses mentor, pilot pelanggan, dan peluang pendanaan awal.",tags:["Startup","Agritech"]},
+{id:9,cat:"bisnis",title:"Pendanaan Kreator & Brand Lokal",org:"KaryaKu Fund",loc:"Remote — Indonesia",mode:"Remote",days:25,desc:"Modal kerja dan strategi brand untuk kreator serta produk lokal yang siap naik kelas.",tags:["Kreator","Brand"]},
+{id:10,cat:"program",title:"Bootcamp AI Agent untuk Pemula",org:"OmniRoute Academy",loc:"Online",mode:"Remote",days:3,desc:"Belajar membangun AI agent, routing model, dan otomasi kerja dengan proyek nyata selama 4 minggu.",tags:["AI Agent","Bootcamp"]},
+{id:11,cat:"program",title:"Inkubasi Game Indie Kalimantan",org:"Borneo Play Lab",loc:"Pontianak",mode:"Hybrid",days:15,desc:"Inkubasi pengembang game indie: mentoring desain, audio, dan penerbitan ke platform global.",tags:["Game","Inkubasi"]},
+{id:12,cat:"program",title:"Kompetisi Inovasi Layanan Publik",org:"Lab Inovasi Nusantara",loc:"Jakarta",mode:"Onsite",days:40,desc:"Kompetisi solusi digital untuk layanan publik yang lebih cepat, transparan, dan inklusif.",tags:["Inovasi","Publik"]}];
+const CATS=[["semua","Semua"],["kerja","💼 Kerja"],["beasiswa","🎓 Beasiswa"],["bisnis","🚀 Bisnis"],["program","🌟 Program"],["tersimpan","🔖 Tersimpan"]];
+let activeCat="semua";
+const saved=new Set(JSON.parse(localStorage.getItem("peluangku-saved")||"[]"));
+const $=id=>document.getElementById(id);
+const fmt=d=>new Date(now+d*DAY).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
+function renderChips(){$("chips").innerHTML=CATS.map(([v,l])=>`<button class="chip ${activeCat===v?"active":""}" data-cat="${v}" aria-pressed="${activeCat===v}">${l}</button>`).join("");document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;render()})}
+function filtered(){const q=$("q").value.trim().toLowerCase(),m=$("mode").value;return DATA.filter(x=>(activeCat==="semua"||(activeCat==="tersimpan"?saved.has(x.id):x.cat===activeCat))&&(!m||x.mode===m)&&(!q||(x.title+" "+x.org+" "+x.loc+" "+x.tags.join(" ")).toLowerCase().includes(q))).sort((a,b)=>a.days-b.days)}
+function render(){renderChips();const rows=filtered();$("resultCount").textContent=rows.length+" peluang";$("empty").style.display=rows.length?"none":"block";
+$("grid").innerHTML=rows.map(x=>`<article class="card"><span class="badge ${x.cat}">${x.cat}</span><h3>${x.title}</h3><div class="org">${x.org}</div><p class="desc">${x.desc}</p><div class="meta"><span>📍 ${x.loc}</span><span>${x.mode}</span><span class="${x.days<=7?"urgent":""}">${x.days<=7?"🔥 Segera tutup":"🗓️"} ${x.days} hari lagi</span>${x.tags.map(t=>`<span>${t}</span>`).join("")}</div><div class="actions"><button class="apply" data-detail="${x.id}">Lihat Detail</button><button class="save ${saved.has(x.id)?"saved":""}" data-save="${x.id}" aria-label="Simpan ${x.title}" aria-pressed="${saved.has(x.id)}">${saved.has(x.id)?"🔖":"🤍"}</button></div></article>`).join("");
+document.querySelectorAll("[data-save]").forEach(b=>b.onclick=()=>{const id=+b.dataset.save;saved.has(id)?saved.delete(id):saved.add(id);localStorage.setItem("peluangku-saved",JSON.stringify([...saved]));$("savedCount").textContent=saved.size;toast(saved.has(id)?"Peluang tersimpan 🔖":"Dihapus dari tersimpan");render()});
+document.querySelectorAll("[data-detail]").forEach(b=>b.onclick=()=>openDetail(+b.dataset.detail))}
+let current=null;
+function openDetail(id){current=DATA.find(x=>x.id===id);const b=$("detailBadge");b.className="badge "+current.cat;b.textContent=current.cat;$("detailTitle").textContent=current.title;$("detailOrg").textContent=current.org+" · "+current.loc+" · "+current.mode;$("detailDesc").textContent=current.desc+" Siapkan CV/portofolio terbaikmu dan daftar sebelum tenggat.";$("detailMeta").innerHTML=`<span>🗓️ Tenggat ${fmt(current.days)}</span><span>${current.days} hari lagi</span>`+current.tags.map(t=>`<span>${t}</span>`).join("");$("detail").showModal()}
+$("closeDetail").onclick=()=> $("detail").close();
+$("detailApply").onclick=()=>{toast("Terima kasih! Pendaftaran "+current.title+" akan dibuka dari penyelenggara resmi.");$("detail").close()};
+$("searchForm").onsubmit=e=>{e.preventDefault();render();document.getElementById("peluang").scrollIntoView({behavior:"smooth"})};
+$("q").oninput=render;$("mode").onchange=render;
+$("reset").onclick=()=>{$("q").value="";$("mode").value="";activeCat="semua";render()};
+$("focusSearch").onclick=()=>{$("q").focus();window.scrollTo({top:0,behavior:"smooth"})};
+$("savedLink").onclick=()=>{activeCat="tersimpan";render()};
+$("publish").onclick=()=>toast("Fitur publikasi peluang segera hadir di PeluangKu 🚀");
+$("statTotal").textContent=DATA.length;$("statUrgent").textContent=DATA.filter(x=>x.days<=7).length;$("savedCount").textContent=saved.size;
+render();
+</script>
+</body>
+</html>
